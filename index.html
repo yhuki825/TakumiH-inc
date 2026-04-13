@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社匠H | 中国業者専用 日本EC支援・ECサイト運営</title>
+    <meta name="description" content="株式会社匠Hは、中国の優れた商品を日本のECマーケットに最適化し、ビジネスの成功をトータルでサポートするEC支援のスペシャリスト集団です。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===========================
+           CSS Custom Properties
+        =========================== */
+        :root {
+            --color-primary: #1a3a6b;
+            --color-primary-mid: #1e4d9b;
+            --color-accent: #2563eb;
+            --color-accent-light: #3b82f6;
+            --color-gold: #c9a84c;
+            --color-gold-light: #f0d080;
+            --color-bg: #f7f8fc;
+            --color-white: #ffffff;
+            --color-text: #1a1f36;
+            --color-text-muted: #6b7280;
+            --color-border: #e5e7eb;
+            --font-sans: 'Noto Sans JP', 'Inter', sans-serif;
+            --radius-lg: 1.5rem;
+            --radius-xl: 2rem;
+            --shadow-card: 0 4px 24px rgba(26, 58, 107, 0.08);
+            --shadow-card-hover: 0 12px 40px rgba(26, 58, 107, 0.16);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===========================
+           Reset & Base
+        =========================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===========================
+           Utility
+        =========================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 900;
+            color: var(--color-primary);
+            line-height: 1.25;
+        }
+
+        .section-divider {
+            width: 3rem;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-gold));
+            border-radius: 2px;
+            margin-top: 1rem;
+        }
+
+        .section-divider--center {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===========================
+           Navigation
+        =========================== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .nav__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            padding: 0 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav--scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 1px 24px rgba(26, 58, 107, 0.08);
+        }
+
+        .nav__logo {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .nav__logo-main {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--color-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .nav__logo-sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-top: 2px;
+        }
+
+        .nav__links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav__links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        .nav__links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            border-radius: 1px;
+            transition: width 0.3s ease;
+        }
+
+        .nav__links a:hover {
+            color: var(--color-accent);
+        }
+
+        .nav__links a:hover::after {
+            width: 100%;
+        }
+
+        .nav__cta {
+            background: var(--color-accent);
+            color: var(--color-white) !important;
+            padding: 0.5rem 1.25rem;
+            border-radius: 2rem;
+            font-weight: 700 !important;
+            transition: var(--transition) !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .nav__cta:hover {
+            background: var(--color-primary) !important;
+            color: var(--color-white) !important;
+            box-shadow: 0 6px 20px rgba(26, 58, 107, 0.35) !important;
+            transform: translateY(-1px);
+        }
+
+        .nav__cta::after {
+            display: none !important;
+        }
+
+        /* Hamburger */
+        .nav__hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+
+        .nav__hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--color-primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .nav__hamburger.is-open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .nav__hamburger.is-open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav__hamburger.is-open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Mobile menu */
+        .nav__mobile {
+            display: none;
+            position: fixed;
+            top: 72px;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 1.5rem 2rem 2rem;
+            box-shadow: 0 8px 32px rgba(26, 58, 107, 0.12);
+            z-index: 99;
+        }
+
+        .nav__mobile.is-open {
+            display: block;
+        }
+
+        .nav__mobile ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .nav__mobile ul li a {
+            display: block;
+            padding: 1rem 0;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--color-text);
+            border-bottom: 1px solid var(--color-border);
+            transition: var(--transition);
+        }
+
+        .nav__mobile ul li a:hover {
+            color: var(--color-accent);
+            padding-left: 0.5rem;
+        }
+
+        .nav__mobile ul li:last-child a {
+            border-bottom: none;
+        }
+
+        /* ===========================
+           Hero Section
+        =========================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(150deg, #f0f4ff 0%, #e8eeff 40%, #f7f8fc 100%);
+        }
+
+        .hero__bg-shape {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .hero__bg-shape svg {
+            position: absolute;
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 8rem 0 6rem;
+        }
+
+        .hero__grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            color: var(--color-accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero__badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        .hero__title {
+            font-size: clamp(2.25rem, 5vw, 3.75rem);
+            font-weight: 900;
+            color: var(--color-primary);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero__title em {
+            font-style: normal;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero__desc {
+            font-size: 1.0625rem;
+            color: var(--color-text-muted);
+            line-height: 1.85;
+            margin-bottom: 2.5rem;
+            max-width: 480px;
+        }
+
+        .hero__actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border-radius: 3rem;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .btn--primary {
+            background: var(--color-accent);
+            color: var(--color-white);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn--primary:hover {
+            background: var(--color-primary);
+            box-shadow: 0 10px 30px rgba(26, 58, 107, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .btn--outline {
+            background: transparent;
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .btn--outline:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Illustration */
+        .hero__visual {
+            position: relative;
+        }
+
+        .hero__visual-card {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-card-hover);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero__visual-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-gold));
+        }
+
+        .hero__stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .hero__stat-item {
+            background: var(--color-bg);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            text-align: center;
+            border: 1px solid var(--color-border);
+        }
+
+        .hero__stat-num {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--color-accent);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero__stat-label {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+
+        .hero__platform-list {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .hero__platform-tag {
+            background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(37,99,235,0.04));
+            border: 1px solid rgba(37, 99, 235, 0.15);
+            color: var(--color-accent);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            padding: 0.375rem 0.875rem;
+            border-radius: 2rem;
+        }
+
+        .hero__visual-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .hero__visual-sub {
+            font-size: 0.8125rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Floating badges */
+        .hero__float-badge {
+            position: absolute;
+            background: var(--color-white);
+            border-radius: 1rem;
+            padding: 0.75rem 1.25rem;
+            box-shadow: 0 8px 24px rgba(26, 58, 107, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero__float-badge--1 {
+            top: -1rem;
+            right: -1rem;
+            animation-delay: 0s;
+        }
+
+        .hero__float-badge--2 {
+            bottom: -1rem;
+            left: -1rem;
+            animation-delay: 1.5s;
+        }
+
+        .hero__float-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ===========================
+           Stats Bar
+        =========================== */
+        .stats-bar {
+            background: var(--color-primary);
+            padding: 2.5rem 0;
+        }
+
+        .stats-bar__grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stats-bar__item {
+            position: relative;
+        }
+
+        .stats-bar__item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stats-bar__num {
+            font-family: 'Inter', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--color-gold-light);
+            line-height: 1;
+            margin-bottom: 0.375rem;
+        }
+
+        .stats-bar__label {
+            font-size: 0.8125rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+        }
+
+        /* ===========================
+           Services Section
+        =========================== */
+        .services {
+            padding: 7rem 0;
+            background: var(--color-white);
+        }
+
+        .services__header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .services__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            border-color: rgba(37, 99, 235, 0.2);
+            box-shadow: var(--shadow-card-hover);
+            transform: translateY(-4px);
+            background: var(--color-white);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card__num {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: var(--color-accent);
+            margin-bottom: 1.25rem;
+        }
+
+        .service-card__icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-primary-mid));
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card__icon svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: white;
+            stroke-width: 1.75;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .service-card__title {
+            font-size: 1.375rem;
+            font-weight: 900;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            line-height: 1.35;
+        }
+
+        .service-card__desc {
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+            line-height: 1.85;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .service-card__tag {
+            background: rgba(37, 99, 235, 0.07);
+            color: var(--color-accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+            border-radius: 2rem;
+            border: 1px solid rgba(37, 99, 235, 0.12);
+        }
+
+        /* ===========================
+           About / Message Section
+        =========================== */
+        .about {
+            padding: 7rem 0;
+            background: linear-gradient(160deg, var(--color-primary) 0%, #0f2757 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about__bg-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(201, 168, 76, 0.1) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .about__grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about__left .section-label {
+            color: var(--color-gold-light);
+        }
+
+        .about__left .section-title {
+            color: var(--color-white);
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+        }
+
+        .about__left .section-divider {
+            background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+        }
+
+        .about__message {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.9;
+            margin-top: 1.5rem;
+        }
+
+        .about__values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .about__value-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.25rem;
+            padding: 1.75rem 1.5rem;
+            transition: var(--transition);
+        }
+
+        .about__value-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(201, 168, 76, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .about__value-en {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.375rem;
+            font-weight: 900;
+            color: var(--color-gold-light);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.01em;
+        }
+
+        .about__value-ja {
+            font-size: 0.8125rem;
+            color: rgba(255, 255, 255, 0.55);
+            font-weight: 400;
+        }
+
+        .about__value-desc {
+            font-size: 0.8125rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.625rem;
+            line-height: 1.6;
+        }
+
+        /* ===========================
+           Flow Section
+        =========================== */
+        .flow {
+            padding: 7rem 0;
+            background: var(--color-bg);
+        }
+
+        .flow__header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .flow__steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            position: relative;
+        }
+
+        .flow__steps::before {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            left: calc(10% + 1rem);
+            right: calc(10% + 1rem);
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-gold));
+            z-index: 0;
+        }
+
+        .flow__step {
+            text-align: center;
+            padding: 0 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flow__step-num {
+            width: 4rem;
+            height: 4rem;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-primary-mid));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--color-white);
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+            border: 3px solid var(--color-bg);
+        }
+
+        .flow__step-title {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .flow__step-desc {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        /* ===========================
+           Company Section
+        =========================== */
+        .company {
+            padding: 7rem 0;
+            background: var(--color-white);
+        }
+
+        .company__header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .company__card {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+
+        .company__card-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+        }
+
+        .company__card-left {
+            background: linear-gradient(160deg, var(--color-primary) 0%, #0f2757 100%);
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .company__card-left::before {
+            content: '';
+            position: absolute;
+            bottom: -2rem;
+            right: -2rem;
+            width: 8rem;
+            height: 8rem;
+            background: rgba(201, 168, 76, 0.1);
+            border-radius: 50%;
+        }
+
+        .company__card-left::after {
+            content: '';
+            position: absolute;
+            top: -1rem;
+            left: -1rem;
+            width: 5rem;
+            height: 5rem;
+            background: rgba(37, 99, 235, 0.15);
+            border-radius: 50%;
+        }
+
+        .company__brand-en {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--color-white);
+            letter-spacing: 0.05em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .company__brand-ja {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.25rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .company__brand-divider {
+            width: 2.5rem;
+            height: 2px;
+            background: var(--color-gold);
+            border-radius: 1px;
+            margin: 1.25rem auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .company__brand-tagline {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .company__card-right {
+            padding: 3rem;
+        }
+
+        .company__table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .company__table tr {
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .company__table tr:last-child {
+            border-bottom: none;
+        }
+
+        .company__table th {
+            width: 9rem;
+            padding: 1.125rem 0;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .company__table td {
+            padding: 1.125rem 0 1.125rem 1rem;
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+            vertical-align: top;
+        }
+
+        /* Map */
+        .company__map {
+            margin-top: 2rem;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--color-border);
+        }
+
+        .company__map iframe {
+            width: 100%;
+            height: 380px;
+            border: none;
+            display: block;
+        }
+
+        /* ===========================
+           Footer
+        =========================== */
+        .footer {
+            background: var(--color-primary);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer__brand-name {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--color-white);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer__brand-sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-gold-light);
+            margin-bottom: 1rem;
+        }
+
+        .footer__brand-desc {
+            font-size: 0.875rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .footer__col-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--color-gold-light);
+            margin-bottom: 1.25rem;
+        }
+
+        .footer__links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer__links a {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer__links a:hover {
+            color: var(--color-white);
+            padding-left: 4px;
+        }
+
+        .footer__info-item {
+            display: flex;
+            gap: 0.625rem;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .footer__info-icon {
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer__bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer__copyright {
+            font-size: 0.8125rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer__legal {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer__legal a {
+            font-size: 0.8125rem;
+            color: rgba(255, 255, 255, 0.4);
+            transition: var(--transition);
+        }
+
+        .footer__legal a:hover {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ===========================
+           Scroll Animations
+        =========================== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-up-delay-1 { transition-delay: 0.1s; }
+        .fade-up-delay-2 { transition-delay: 0.2s; }
+        .fade-up-delay-3 { transition-delay: 0.3s; }
+        .fade-up-delay-4 { transition-delay: 0.4s; }
+
+        /* ===========================
+           Responsive
+        =========================== */
+        @media (max-width: 1024px) {
+            .hero__grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero__visual {
+                max-width: 480px;
+                margin: 0 auto;
+            }
+
+            .about__grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .flow__steps {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .flow__steps::before {
+                display: none;
+            }
+
+            .company__card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer__grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav__links {
+                display: none;
+            }
+
+            .nav__hamburger {
+                display: flex;
+            }
+
+            .services__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar__grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+            }
+
+            .stats-bar__item:nth-child(2)::after,
+            .stats-bar__item:nth-child(4)::after {
+                display: none;
+            }
+
+            .about__values {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .flow__steps {
+                grid-template-columns: 1fr;
+            }
+
+            .footer__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer__bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer__legal {
+                justify-content: center;
+            }
+
+            .company__card-right {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero__content {
+                padding: 7rem 0 4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero__title {
+                font-size: 2rem;
+            }
+
+            .hero__actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+
+            .about__values {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar__grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero__float-badge {
+                display: none;
+            }
+
+            .flow__step-num {
+                width: 3rem;
+                height: 3rem;
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===========================
+         Navigation
+    =========================== -->
+    <nav class="nav" id="mainNav">
+        <div class="nav__inner">
+            <a href="#home" class="nav__logo">
+                <span class="nav__logo-main">株式会社 匠H</span>
+                <span class="nav__logo-sub">TAKUMI H Co., Ltd.</span>
+            </a>
+            <ul class="nav__links">
+                <li><a href="#home">ホーム</a></li>
+                <li><a href="#services">事業内容</a></li>
+                <li><a href="#about">私たちについて</a></li>
+                <li><a href="#company">会社概要</a></li>
+                <li><a href="#company" class="nav__cta">お問い合わせ</a></li>
+            </ul>
+            <button class="nav__hamburger" id="hamburger" aria-label="メニューを開く">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="nav__mobile" id="mobileMenu">
+        <ul>
+            <li><a href="#home" class="mobile-link">ホーム</a></li>
+            <li><a href="#services" class="mobile-link">事業内容</a></li>
+            <li><a href="#about" class="mobile-link">私たちについて</a></li>
+            <li><a href="#company" class="mobile-link">会社概要</a></li>
+        </ul>
+    </div>
+
+    <!-- ===========================
+         Hero Section
+    =========================== -->
+    <section id="home" class="hero">
+        <!-- Background shapes -->
+        <div class="hero__bg-shape">
+            <svg width="600" height="600" style="top:-100px;right:-100px;opacity:0.4;" viewBox="0 0 600 600">
+                <circle cx="300" cy="300" r="280" fill="none" stroke="rgba(37,99,235,0.12)" stroke-width="60"/>
+            </svg>
+            <svg width="400" height="400" style="bottom:-80px;left:-60px;opacity:0.3;" viewBox="0 0 400 400">
+                <circle cx="200" cy="200" r="180" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="40"/>
+            </svg>
+            <svg width="200" height="200" style="top:30%;left:40%;opacity:0.15;" viewBox="0 0 200 200">
+                <rect x="20" y="20" width="160" height="160" rx="40" fill="none" stroke="rgba(37,99,235,0.5)" stroke-width="8"/>
+            </svg>
+        </div>
+
+        <div class="container">
+            <div class="hero__content">
+                <div class="hero__grid">
+                    <!-- Left: Text -->
+                    <div>
+                        <div class="hero__badge">
+                            <span class="hero__badge-dot"></span>
+                            中国 × 日本 EC スペシャリスト
+                        </div>
+                        <h1 class="hero__title">
+                            中国の情熱を、<br>日本の<em>EC市場</em>へ繋ぐ。
+                        </h1>
+                        <p class="hero__desc">
+                            株式会社匠Hは、中国の優れた商品を日本のマーケットに最適化し、ビジネスの成功をトータルでサポートするEC支援のスペシャリスト集団です。言語・文化・プラットフォームの壁を越え、確実な成果をお届けします。
+                        </p>
+                        <div class="hero__actions">
+                            <a href="#services" class="btn btn--primary">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                事業内容を見る
+                            </a>
+                            <a href="#company" class="btn btn--outline">会社概要</a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Visual Card -->
+                    <div class="hero__visual">
+                        <div class="hero__visual-card">
+                            <div class="hero__visual-title">対応プラットフォーム</div>
+                            <div class="hero__visual-sub">主要ECモールへのワンストップ対応</div>
+                            <div class="hero__platform-list">
+                                <span class="hero__platform-tag">Amazon Japan</span>
+                                <span class="hero__platform-tag">楽天市場</span>
+                                <span class="hero__platform-tag">Yahoo!ショッピング</span>
+                                <span class="hero__platform-tag">Qoo10</span>
+                                <span class="hero__platform-tag">ZOZOTOWN</span>
+                                <span class="hero__platform-tag">その他</span>
+                            </div>
+                            <div class="hero__stat-grid">
+                                <div class="hero__stat-item">
+                                    <div class="hero__stat-num">5+</div>
+                                    <div class="hero__stat-label">対応モール数</div>
+                                </div>
+                                <div class="hero__stat-item">
+                                    <div class="hero__stat-num">全工程</div>
+                                    <div class="hero__stat-label">ワンストップ対応</div>
+                                </div>
+                                <div class="hero__stat-item">
+                                    <div class="hero__stat-num">日中</div>
+                                    <div class="hero__stat-label">バイリンガル対応</div>
+                                </div>
+                                <div class="hero__stat-item">
+                                    <div class="hero__stat-num">迅速</div>
+                                    <div class="hero__stat-label">スピード実行力</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Floating badges -->
+                        <div class="hero__float-badge hero__float-badge--1">
+                            <div class="hero__float-icon" style="background:rgba(37,99,235,0.1);">🇯🇵</div>
+                            <span>日本市場に最適化</span>
+                        </div>
+                        <div class="hero__float-badge hero__float-badge--2">
+                            <div class="hero__float-icon" style="background:rgba(201,168,76,0.1);">🇨🇳</div>
+                            <span>中国業者専用サポート</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         Stats Bar
+    =========================== -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stats-bar__grid">
+                <div class="stats-bar__item fade-up">
+                    <div class="stats-bar__num">5+</div>
+                    <div class="stats-bar__label">対応ECモール数</div>
+                </div>
+                <div class="stats-bar__item fade-up fade-up-delay-1">
+                    <div class="stats-bar__num">2言語</div>
+                    <div class="stats-bar__label">日中バイリンガル対応</div>
+                </div>
+                <div class="stats-bar__item fade-up fade-up-delay-2">
+                    <div class="stats-bar__num">全工程</div>
+                    <div class="stats-bar__label">ワンストップ支援</div>
+                </div>
+                <div class="stats-bar__item fade-up fade-up-delay-3">
+                    <div class="stats-bar__num">迅速</div>
+                    <div class="stats-bar__label">スピード対応</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===========================
+         Services Section
+    =========================== -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="services__header">
+                <span class="section-label">SERVICES</span>
+                <h2 class="section-title">事業内容</h2>
+                <div class="section-divider section-divider--center"></div>
+            </div>
+
+            <div class="services__grid">
+                <!-- Service 1 -->
+                <div class="service-card fade-up">
+                    <div class="service-card__num">SERVICE 01</div>
+                    <div class="service-card__icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-card__title">中国業者専用<br>日本EC支援</h3>
+                    <p class="service-card__desc">
+                        日本市場への参入を検討している中国の事業者様に特化した、包括的な支援を提供します。言語の壁を越え、日本の商習慣やプラットフォームの特性に合わせた最適なマーケティング戦略を展開。出品登録からCS対応、プロモーションまでワンストップで伴走します。
+                    </p>
+                    <div class="service-card__tags">
+                        <span class="service-card__tag">Amazon Japan</span>
+                        <span class="service-card__tag">楽天市場</span>
+                        <span class="service-card__tag">Yahoo!ショッピング</span>
+                        <span class="service-card__tag">出品登録</span>
+                        <span class="service-card__tag">CS対応</span>
+                        <span class="service-card__tag">プロモーション</span>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card fade-up fade-up-delay-1">
+                    <div class="service-card__num">SERVICE 02</div>
+                    <div class="service-card__icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-card__title">ECサイト運営・<br>自社物販</h3>
+                    <p class="service-card__desc">
+                        自社でも複数のECショップを運営し、蓄積されたリアルなデータを基に常に最新のトレンドを把握。在庫管理の効率化から、商品の魅力を最大限に引き出すクリエイティブ制作、そして確実なデリバリーまで、持続可能な収益モデルを追求した店舗運営を行います。
+                    </p>
+                    <div class="service-card__tags">
+                        <span class="service-card__tag">在庫管理</span>
+                        <span class="service-card__tag">クリエイティブ制作</span>
+                        <span class="service-card__tag">トレンド分析</span>
+                        <span class="service-card__tag">デリバリー管理</span>
+                        <span class="service-card__tag">収益最大化</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         Flow Section
+    =========================== -->
+    <section class="flow">
+        <div class="container">
+            <div class="flow__header">
+                <span class="section-label">HOW WE WORK</span>
+                <h2 class="section-title">支援の流れ</h2>
+                <div class="section-divider section-divider--center"></div>
+            </div>
+            <div class="flow__steps">
+                <div class="flow__step fade-up">
+                    <div class="flow__step-num">01</div>
+                    <div class="flow__step-title">無料相談</div>
+                    <div class="flow__step-desc">現状のビジネス課題や目標をヒアリングします</div>
+                </div>
+                <div class="flow__step fade-up fade-up-delay-1">
+                    <div class="flow__step-num">02</div>
+                    <div class="flow__step-title">市場調査・戦略立案</div>
+                    <div class="flow__step-desc">日本市場のデータを基に最適な戦略を策定します</div>
+                </div>
+                <div class="flow__step fade-up fade-up-delay-2">
+                    <div class="flow__step-num">03</div>
+                    <div class="flow__step-title">出品・ページ制作</div>
+                    <div class="flow__step-desc">各モールに最適化した商品ページを作成します</div>
+                </div>
+                <div class="flow__step fade-up fade-up-delay-3">
+                    <div class="flow__step-num">04</div>
+                    <div class="flow__step-title">運用・プロモーション</div>
+                    <div class="flow__step-desc">広告運用・CS対応・在庫管理を代行します</div>
+                </div>
+                <div class="flow__step fade-up fade-up-delay-4">
+                    <div class="flow__step-num">05</div>
+                    <div class="flow__step-title">分析・改善</div>
+                    <div class="flow__step-desc">データ分析に基づき継続的に売上を最大化します</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         About Section
+    =========================== -->
+    <section id="about" class="about">
+        <div class="about__bg-pattern"></div>
+        <div class="container">
+            <div class="about__grid">
+                <!-- Left -->
+                <div class="about__left fade-up">
+                    <span class="section-label">ABOUT US</span>
+                    <h2 class="section-title">「匠」の技で、<br>ECの未来を<br>デザインする。</h2>
+                    <div class="section-divider"></div>
+                    <p class="about__message">
+                        私たちは単なる代行業者ではありません。パートナーとしてお客様の事業を深く理解し、中国と日本の架け橋としての役割を果たすことを使命としています。代表の土田をはじめ、多文化を理解するプロフェッショナルが、迅速かつ確実な実行力でビジネスを加速させます。
+                    </p>
+                </div>
+                <!-- Right: Values -->
+                <div class="about__values">
+                    <div class="about__value-card fade-up">
+                        <div class="about__value-en">Expert</div>
+                        <div class="about__value-ja">専門性</div>
+                        <div class="about__value-desc">日本EC市場に精通した専門家チームが対応します</div>
+                    </div>
+                    <div class="about__value-card fade-up fade-up-delay-1">
+                        <div class="about__value-en">Trust</div>
+                        <div class="about__value-ja">信頼</div>
+                        <div class="about__value-desc">誠実なコミュニケーションで長期的な関係を構築します</div>
+                    </div>
+                    <div class="about__value-card fade-up fade-up-delay-2">
+                        <div class="about__value-en">Speed</div>
+                        <div class="about__value-ja">迅速</div>
+                        <div class="about__value-desc">スピーディーな意思決定と実行力でビジネスを加速します</div>
+                    </div>
+                    <div class="about__value-card fade-up fade-up-delay-3">
+                        <div class="about__value-en">Value</div>
+                        <div class="about__value-ja">価値創造</div>
+                        <div class="about__value-desc">データと経験を活かし、持続可能な収益モデルを実現します</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         Company Section
+    =========================== -->
+    <section id="company" class="company">
+        <div class="container">
+            <div class="company__header">
+                <span class="section-label">COMPANY</span>
+                <h2 class="section-title">会社概要</h2>
+                <div class="section-divider section-divider--center"></div>
+            </div>
+
+            <div class="company__card fade-up">
+                <div class="company__card-grid">
+                    <!-- Left brand panel -->
+                    <div class="company__card-left">
+                        <div class="company__brand-en">TAKUMI H</div>
+                        <div class="company__brand-ja">株式会社 匠H</div>
+                        <div class="company__brand-divider"></div>
+                        <div class="company__brand-tagline">
+                            卓越した技術と誠実さで<br>ビジネスを次なるステージへ
+                        </div>
+                    </div>
+                    <!-- Right info -->
+                    <div class="company__card-right">
+                        <table class="company__table">
+                            <tbody>
+                                <tr>
+                                    <th>社名</th>
+                                    <td>株式会社匠H</td>
+                                </tr>
+                                <tr>
+                                    <th>代表取締役</th>
+                                    <td>土田 匠</td>
+                                </tr>
+                                <tr>
+                                    <th>事業内容</th>
+                                    <td>
+                                        中国業者専用 日本EC支援業<br>
+                                        ECサイト運営・管理
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>所在地</th>
+                                    <td>
+                                        〒347-0028<br>
+                                        埼玉県加須市南小浜545-20
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google Map -->
+            <div class="company__map fade-up">
+                <iframe
+                    src="https://maps.google.com/maps?q=%E5%9F%BC%E7%8E%89%E7%9C%8C%E5%8A%A0%E9%A0%88%E5%B8%82%E5%8D%97%E5%B0%8F%E6%B5%9C545-20&output=embed&z=16"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="株式会社匠H 所在地マップ">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         Footer
+    =========================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <!-- Brand -->
+                <div>
+                    <div class="footer__brand-name">株式会社 匠H</div>
+                    <div class="footer__brand-sub">TAKUMI H Co., Ltd.</div>
+                    <p class="footer__brand-desc">
+                        中国の優れた商品を日本のECマーケットに最適化し、ビジネスの成功をトータルでサポートするEC支援のスペシャリスト集団です。
+                    </p>
+                </div>
+                <!-- Navigation -->
+                <div>
+                    <div class="footer__col-title">Navigation</div>
+                    <ul class="footer__links">
+                        <li><a href="#home">ホーム</a></li>
+                        <li><a href="#services">事業内容</a></li>
+                        <li><a href="#about">私たちについて</a></li>
+                        <li><a href="#company">会社概要</a></li>
+                    </ul>
+                </div>
+                <!-- Info -->
+                <div>
+                    <div class="footer__col-title">Company Info</div>
+                    <div class="footer__info-item">
+                        <span class="footer__info-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </span>
+                        <span>〒347-0028<br>埼玉県加須市南小浜545-20</span>
+                    </div>
+                    <div class="footer__info-item">
+                        <span class="footer__info-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </span>
+                        <span>中国業者専用 日本EC支援<br>ECサイト運営・管理</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2025 Takumi H Co., Ltd. All rights reserved.</p>
+                <div class="footer__legal">
+                    <a href="#">プライバシーポリシー</a>
+                    <a href="#">利用規約</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===========================
+         JavaScript
+    =========================== -->
+    <script>
+        // ---- Navbar scroll effect ----
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                nav.classList.add('nav--scrolled');
+            } else {
+                nav.classList.remove('nav--scrolled');
+            }
+        });
+
+        // ---- Hamburger menu ----
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('is-open');
+            mobileMenu.classList.toggle('is-open');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('is-open');
+                mobileMenu.classList.remove('is-open');
+            });
+        });
+
+        // ---- Scroll animations ----
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
